@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Który smartfon jest dla Ciebie?</title>
+<meta name="description" content="Odpowiedz na 15 pytań i otrzymaj uczciwe zestawienie 3 smartfonów dopasowanych do Twojego budżetu i potrzeb.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap');
+
+:root{
+  --bg:#0A0A0C;
+  --bg-2:#17171A;
+  --ink:#F5F5F5;
+  --ink-soft:#9A9AA0;
+  --white:#141416;
+  --teal:#2FBFAE;
+  --teal-soft:rgba(47,191,174,0.15);
+  --navy:#22355C;
+  --navy-soft:rgba(34,53,92,0.35);
+  --ok:#3DD68C;
+  --line:rgba(255,255,255,0.12);
+  --radius:28px;
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+body{
+  min-height:100vh;
+  position:relative;
+  background:var(--bg);
+  font-family:'Inter', sans-serif;
+  color:var(--ink);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:32px 16px;
+  overflow-x:hidden;
+}
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(55% 45% at 15% 10%, rgba(47,191,174,0.14), transparent 60%),
+    radial-gradient(50% 40% at 88% 90%, rgba(34,53,92,0.28), transparent 60%);
+  pointer-events:none;
+  z-index:0;
+  animation:ambientBreathe 9s ease-in-out infinite;
+}
+@keyframes ambientBreathe{0%,100%{opacity:.75;}50%{opacity:1;}}
+.grain-layer{
+  position:fixed; inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:0.035; mix-blend-mode:overlay; pointer-events:none; z-index:0;
+}
+.stage{
+  position:relative; z-index:1;
+  width:100%; max-width:1040px;
+  display:grid; grid-template-columns:1fr; place-items:center; gap:28px;
+}
+.headline-wrap{ text-align:center; max-width:640px; }
+.eyebrow{
+  font-family:'JetBrains Mono', monospace; font-size:12.5px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--teal); font-weight:600; margin-bottom:10px;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--teal);display:inline-block;animation:pulse 1.6s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(.7);}}
+h1.display{
+  font-family:'Anton', sans-serif; font-weight:400; text-transform:uppercase;
+  font-size:clamp(28px,4vw,44px); line-height:1.05; letter-spacing:0.01em; margin:0 0 12px;
+}
+.sub{ color:var(--ink-soft); font-size:16px; line-height:1.55; margin:0; }
+
+/* ===== PHONE FRAME ===== */
+.phone{
+  position:relative; width:380px; max-width:92vw; height:720px; max-height:78vh; max-height:78svh;
+  background:linear-gradient(160deg,#1D1D21,#0C0C0E 70%);
+  border-radius:52px; padding:14px;
+  box-shadow:0 40px 80px -30px rgba(0,0,0,0.55), 0 2px 0 rgba(255,255,255,0.06) inset;
+  transform-style:preserve-3d;
+  transform:perspective(1000px) rotateX(var(--tiltX,0deg)) rotateY(var(--tiltY,0deg));
+  animation:phoneEntrance .7s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes phoneEntrance{
+  from{ opacity:0; transform:perspective(1000px) translateY(24px) scale(.96); }
+  to{ opacity:1; transform:perspective(1000px) rotateX(var(--tiltX,0deg)) rotateY(var(--tiltY,0deg)) translateY(0) scale(1); }
+}
+.phone::before{
+  content:""; position:absolute; inset:-1px; border-radius:52px; padding:1px;
+  background:linear-gradient(160deg, rgba(255,255,255,0.16), rgba(255,255,255,0));
+  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none;
+}
+.screen{
+  position:relative; width:100%; height:100%; background:var(--white);
+  border-radius:38px; overflow:hidden; display:flex; flex-direction:column;
+}
+.confetti-piece{
+  position:absolute; width:6px; height:10px; border-radius:1.5px; pointer-events:none; z-index:50;
+  animation:confettiBurst 1.1s cubic-bezier(.2,.7,.3,1) forwards;
+}
+@keyframes confettiBurst{
+  0%{ transform:translate(0,0) rotate(0deg); opacity:1; }
+  100%{ transform:translate(var(--tx), calc(var(--ty) + 160px)) rotate(var(--rot)); opacity:0; }
+}
+.statusbar{
+  display:flex; align-items:center; justify-content:space-between; padding:16px 26px 6px;
+  font-family:'JetBrains Mono', monospace; font-size:13px; font-weight:600; color:var(--ink); flex-shrink:0;
+}
+.island{
+  position:absolute; top:10px; left:50%; transform:translateX(-50%);
+  width:96px; height:26px; background:#000; border-radius:20px;
+}
+.battery{ display:flex; align-items:center; gap:5px; }
+.battery-pct{font-size:12px;}
+.battery-shell{ width:24px; height:12px; border:1.4px solid var(--ink); border-radius:3px; position:relative; padding:1.5px; transition:box-shadow .3s ease;}
+.battery-shell.battery-complete{ animation:batteryPulse .8s ease-out; }
+@keyframes batteryPulse{0%{box-shadow:0 0 0 0 rgba(47,191,174,0.6);}70%{box-shadow:0 0 0 8px rgba(47,191,174,0);}100%{box-shadow:0 0 0 0 rgba(47,191,174,0);}}
+.battery-shell::after{content:"";position:absolute;right:-3.5px;top:3px;width:2px;height:5px;background:var(--ink);border-radius:0 2px 2px 0;}
+.battery-fill{height:100%;background:var(--teal);border-radius:1px;width:0%;transition:width .5s ease;}
+.screen-body{ flex:1; min-height:0; display:flex; flex-direction:column; padding:14px 22px 18px; overflow-y:auto; }
+.view{ flex:1; min-height:0; display:flex; flex-direction:column; animation:slidein .32s cubic-bezier(.2,.8,.2,1); }
+@keyframes slidein{from{opacity:0; transform:translateX(14px);} to{opacity:1; transform:translateX(0);}}
+@keyframes slideInFwd{from{opacity:0; transform:translateX(26px);} to{opacity:1; transform:translateX(0);}}
+@keyframes slideInBack{from{opacity:0; transform:translateX(-26px);} to{opacity:1; transform:translateX(0);}}
+.view.dir-fwd{ animation:slideInFwd .3s cubic-bezier(.2,.8,.2,1); }
+.view.dir-back{ animation:slideInBack .3s cubic-bezier(.2,.8,.2,1); }
+.hidden{display:none !important;}
+
+/* intro */
+.intro-hero{ display:flex; justify-content:center; margin:20px 0 10px; }
+.intro-wordmark{
+  font-family:'Anton', sans-serif; font-weight:400; text-transform:uppercase;
+  font-size:15px; letter-spacing:.06em; text-align:center; line-height:1.3;
+}
+.intro-wordmark .m-mark{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:46px; height:46px; margin:0 auto 6px; border-radius:14px;
+  background:linear-gradient(135deg, var(--teal), var(--navy));
+  font-size:22px; color:#fff;
+}
+.intro-badges{ display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin:0 0 14px; }
+.intro-badge{
+  font-family:'JetBrains Mono'; font-size:10.5px; font-weight:600; color:var(--teal);
+  background:var(--teal-soft); padding:5px 10px; border-radius:100px; letter-spacing:.02em;
+}
+.intro-title{ font-family:'Anton', sans-serif; font-weight:400; text-transform:uppercase; font-size:22px; text-align:center; line-height:1.2; margin:0 0 10px; }
+.intro-sub{ text-align:center; color:var(--ink-soft); font-size:14px; line-height:1.5; margin:0 0 20px; }
+.stat-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:8px; }
+.stat-card{ background:var(--bg-2); border-radius:14px; padding:12px 14px; }
+.stat-icon{ font-size:16px; margin-bottom:4px; line-height:1; }
+.stat-label{ font-family:'JetBrains Mono'; font-size:10.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.04em; margin-bottom:4px; }
+.stat-value{ font-family:'Anton'; font-weight:400; font-size:15px; color:var(--ink); text-transform:uppercase; }
+
+/* question */
+.qcounter{ font-family:'JetBrains Mono'; font-size:12px; color:var(--teal); font-weight:600; letter-spacing:.04em; margin-bottom:6px; }
+.qtitle{ font-family:'Anton', sans-serif; font-weight:400; text-transform:uppercase; font-size:19px; line-height:1.22; margin:0 0 16px; }
+.options{ display:flex; flex-direction:column; gap:9px; overflow-y:auto; padding-right:2px; }
+.q-wrap{ flex:1; min-height:0; display:flex; flex-direction:column; }
+.q-wrap.dir-fwd{ animation:slideInFwd .3s cubic-bezier(.2,.8,.2,1); }
+.q-wrap.dir-back{ animation:slideInBack .3s cubic-bezier(.2,.8,.2,1); }
+.option{
+  text-align:left; border:1.5px solid var(--line); background:var(--bg-2); border-radius:16px;
+  padding:12px 14px; font-family:'Inter'; font-size:14px; font-weight:500; color:var(--ink);
+  cursor:pointer; outline:none; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+  transition:border-color .15s, background .15s, transform .1s;
+}
+.option:hover{border-color:var(--teal); background:var(--teal-soft);}
+.option:active{transform:scale(.985);}
+.option.selected{ border-color:var(--teal); background:var(--teal-soft); font-weight:600; animation:optionConfirm .35s ease-out; }
+@keyframes optionConfirm{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(47,191,174,0.45);}40%{transform:scale(1.015);box-shadow:0 0 0 6px rgba(47,191,174,0.12);}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(47,191,174,0);}}
+.navrow{ display:flex; justify-content:space-between; align-items:center; padding-top:12px; flex-shrink:0; }
+.backbtn{ border:none;background:none; color:var(--ink-soft); font-family:'Inter'; font-size:13px; font-weight:600; cursor:pointer; padding:8px 4px; visibility:hidden; }
+.backbtn.show{visibility:visible;}
+.dots{display:flex; gap:5px;}
+.dots span{width:5px;height:5px;border-radius:50%;background:var(--line);}
+.dots span.active{background:var(--teal); width:14px; border-radius:3px;}
+
+/* analyzing */
+.center-view{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:16px; }
+.scan-loader{ position:relative; width:64px; height:64px; }
+.scan-core{ position:absolute; inset:0; margin:auto; width:14px; height:14px; border-radius:50%; background:var(--teal); box-shadow:0 0 16px 3px rgba(47,191,174,0.55); animation:corePulse 1.4s ease-in-out infinite; }
+@keyframes corePulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.25);opacity:.75;}}
+.scan-dot{ position:absolute; top:50%; left:50%; width:7px; height:7px; margin:-3.5px; border-radius:50%; background:var(--teal); animation:orbit 1.6s linear infinite; transform-origin:3.5px 3.5px; }
+.scan-dot:nth-child(1){animation-delay:0s;opacity:1;}
+.scan-dot:nth-child(2){animation-delay:-0.53s;opacity:.7;}
+.scan-dot:nth-child(3){animation-delay:-1.06s;opacity:.4;}
+@keyframes orbit{from{transform:rotate(0deg) translateX(28px) rotate(0deg);}to{transform:rotate(360deg) translateX(28px) rotate(-360deg);}}
+.analyzing-title{font-family:'Anton'; font-weight:400; text-transform:uppercase; font-size:18px; margin:0;}
+.analyzing-sub{color:var(--ink-soft); font-size:13.5px; max-width:250px; margin:0;}
+.progress-track{width:220px; height:5px; background:var(--bg-2); border-radius:100px; overflow:hidden;}
+.progress-bar-inner{height:100%; width:0%; background:linear-gradient(90deg,var(--teal),#7EE8DB); border-radius:100px; transition:width 2.4s cubic-bezier(.3,.7,.2,1);}
+
+/* result */
+.result-scroll{overflow-y:auto; flex:1; min-height:0; padding-right:2px;}
+.result-head{text-align:center; margin-bottom:16px;}
+.result-head .ok-icon{ width:44px;height:44px;border-radius:50%; background:rgba(61,214,140,0.15); color:var(--ok); display:flex; align-items:center; justify-content:center; margin:0 auto 10px; }
+.result-title{ font-family:'Anton'; font-weight:400; text-transform:uppercase; font-size:19px; margin:0 0 6px; }
+.result-summary{color:var(--ink-soft); font-size:13px; line-height:1.55; margin:0 0 18px;}
+.phone-card{
+  border:1.5px solid var(--line); border-radius:18px; padding:14px; margin-bottom:12px; position:relative;
+  opacity:0; animation:cardReveal .5s cubic-bezier(.2,.8,.2,1) forwards; animation-delay:var(--card-delay, 0s);
+  background:var(--bg-2);
+}
+@keyframes cardReveal{from{opacity:0;transform:translateY(14px) scale(.97);}to{opacity:1;transform:translateY(0) scale(1);}}
+.phone-card .rank{ position:absolute; top:-9px; left:14px; background:var(--teal); color:#04211D; font-family:'JetBrains Mono'; font-size:10.5px; font-weight:700; padding:3px 8px; border-radius:100px; }
+.phone-card h3{ font-family:'Anton'; font-weight:400; text-transform:uppercase; font-size:16px; margin:6px 0 4px; }
+.phone-card .tagline{ font-size:11.5px; font-weight:700; color:var(--teal); text-transform:uppercase; letter-spacing:.03em; margin-bottom:8px; }
+.phone-card p{font-size:13px; color:var(--ink-soft); line-height:1.5; margin:0 0 12px;}
+.buy-btn{
+  display:block; text-align:center; text-decoration:none; font-family:'Inter'; font-weight:700; font-size:13px;
+  color:#04211D; background:var(--teal); border-radius:12px; padding:10px 12px; transition:filter .15s, transform .1s;
+}
+.buy-btn:hover{filter:brightness(1.08);}
+.buy-btn:active{transform:scale(.98);}
+.affiliate-note{font-size:10.5px; color:var(--ink-soft); text-align:center; margin-top:6px; line-height:1.5;}
+
+.btn{
+  display:flex; align-items:center; justify-content:center; gap:8px; width:100%; border:none; border-radius:14px;
+  padding:14px 16px; font-family:'Inter'; font-weight:700; font-size:14.5px; cursor:pointer; transition:transform .1s, filter .15s;
+}
+.btn:active{transform:scale(.98);}
+.btn-teal{background:var(--teal); color:#04211D;}
+.btn-teal:hover{filter:brightness(1.06);}
+.btn-ghost{background:var(--bg-2); color:var(--ink); border:1.5px solid var(--line);}
+.hint{font-size:11.5px; color:var(--ink-soft); text-align:center; margin-top:10px; line-height:1.5;}
+
+/* side spec strip - desktop decoration */
+.side-strip{display:none;}
+@media (min-width:880px){
+  .stage{grid-template-columns:1fr auto;}
+  .headline-col{grid-column:1/2; grid-row:1/3; text-align:left; max-width:360px; justify-self:end; padding-right:10px;}
+  .headline-col .eyebrow{justify-content:flex-start;}
+  .phone-col{grid-column:2/3; grid-row:1/3;}
+  .side-strip{display:flex; flex-direction:column; gap:10px; margin-top:26px;}
+  .spec-row{display:flex; align-items:center; gap:10px; font-family:'JetBrains Mono'; font-size:12px; color:var(--ink-soft);}
+  .spec-row .k{width:9px;height:9px;border-radius:50%;background:var(--teal);}
+  .spec-row:nth-child(2) .k{background:var(--navy);}
+  .spec-row:nth-child(3) .k{background:#8B8FA3;}
+}
+</style>
+</head>
+<body>
+
+<div class="grain-layer"></div>
+<div class="stage">
+
+  <div class="headline-col headline-wrap">
+    <div class="eyebrow"><span class="dot"></span> Dobór smartfona · inteligentny algorytm</div>
+    <h1 class="display">Który smartfon naprawdę do Ciebie pasuje?</h1>
+    <p class="sub">Odpowiedz na 15 pytań i otrzymaj spersonalizowane zestawienie modeli dopasowanych do Twoich nawyków, budżetu i priorytetów.</p>
+    <div class="side-strip">
+      <div class="spec-row"><span class="k"></span> Wynik od razu, bez zapisów</div>
+      <div class="spec-row"><span class="k"></span> ~2 minuty, bez rejestracji</div>
+      <div class="spec-row"><span class="k"></span> 15 pytań · uczciwa analiza</div>
+    </div>
+  </div>
+
+  <div class="phone-col">
+  <div class="phone">
+    <div class="screen">
+      <div class="island"></div>
+      <div class="statusbar">
+        <span id="statusTime">9:41</span>
+        <div class="battery">
+          <span class="battery-pct" id="battPct">0%</span>
+          <div class="battery-shell" id="battShell"><div class="battery-fill" id="battFill"></div></div>
+        </div>
+      </div>
+
+      <div class="screen-body">
+
+        <!-- INTRO -->
+        <div class="view" id="view-intro">
+          <div class="intro-hero">
+            <div class="intro-wordmark">
+              <div class="m-mark">M</div>
+              MINISTER<br>GADŻETÓW
+            </div>
+          </div>
+          <div class="intro-badges">
+            <span class="intro-badge">Bez rejestracji</span>
+            <span class="intro-badge">Aktualne modele 2026</span>
+          </div>
+          <div class="intro-title">Który smartfon jest dla Ciebie?</div>
+          <div class="intro-sub">Odpowiedz na 15 pytań i otrzymaj 3 modele, które naprawdę pasują do Twojego budżetu i potrzeb.</div>
+          <div class="stat-grid">
+            <div class="stat-card"><div class="stat-icon">⏱️</div><div class="stat-label">Czas</div><div class="stat-value">2 minuty</div></div>
+            <div class="stat-card"><div class="stat-icon">📝</div><div class="stat-label">Format</div><div class="stat-value">15 pytań</div></div>
+            <div class="stat-card"><div class="stat-icon">🎯</div><div class="stat-label">Wynik</div><div class="stat-value">3 modele</div></div>
+            <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-label">Dobór</div><div class="stat-value">Pod budżet</div></div>
+          </div>
+          <div style="margin-top:auto;">
+            <button class="btn btn-teal" onclick="startQuiz()">Zacznij test</button>
+            <p class="hint" style="margin-top:12px;">Nie przepłacaj za markę — zobacz uczciwe zestawienie wszystkich aktualnych smartfonów.</p>
+          </div>
+        </div>
+
+        <!-- QUIZ -->
+        <div class="view hidden" id="view-quiz">
+          <div class="q-wrap" id="qWrap">
+            <div class="qcounter" id="qcounter">PYTANIE 1 Z 15</div>
+            <div class="qtitle" id="qtitle"></div>
+            <div class="options" id="qoptions"></div>
+          </div>
+          <div class="navrow">
+            <button class="backbtn" id="backBtn" onclick="goBack()">← Wstecz</button>
+            <div class="dots" id="dots"></div>
+          </div>
+        </div>
+
+        <!-- ANALYZING -->
+        <div class="view hidden" id="view-analyzing">
+          <div class="center-view">
+            <div class="scan-loader">
+              <span class="scan-dot"></span>
+              <span class="scan-dot"></span>
+              <span class="scan-dot"></span>
+              <span class="scan-core"></span>
+            </div>
+            <p class="analyzing-title">Analizuję Twoje odpowiedzi…</p>
+            <p class="analyzing-sub" id="analyzingSub">Porównuję z bazą aktualnych modeli</p>
+            <div class="progress-track"><div class="progress-bar-inner" id="analyzeBar"></div></div>
+          </div>
+        </div>
+
+        <!-- RESULT -->
+        <div class="view hidden" id="view-result">
+          <div class="result-scroll">
+            <div class="result-head">
+              <div class="ok-icon">✓</div>
+              <div class="result-title">Twój dobór jest gotowy</div>
+              <p class="result-summary" id="resultSummary">Zbieram wynik…</p>
+            </div>
+            <div id="phoneCards"></div>
+            <p class="affiliate-note">Linki do sklepów są partnerskie — jeśli kupisz przez nie, wspierasz kanał bez dodatkowych kosztów dla Ciebie.</p>
+            <button class="btn btn-ghost" style="margin-top:14px;" onclick="restartQuiz()">Powtórz test</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  </div>
+
+</div>
+
+<script>
+/* ================= DANE PYTAŃ ================= */
+const QUESTIONS = [
+{
+  q:"Jaki budżet rozważasz?",
+  opts:[
+    {t:"Do 800 zł"},
+    {t:"800–1800 zł"},
+    {t:"1800–3500 zł"},
+    {t:"3500–6000 zł"},
+    {t:"Budżet nieważny, liczy się jakość"}
+  ]
+},
+{
+  q:"Jaki rozmiar smartfona wolisz?",
+  opts:[
+    {t:"Kompaktowy (do 6.1\")"},
+    {t:"Standardowy (6.3\"–6.6\")"},
+    {t:"Duży (6.7\" i więcej)"},
+    {t:"Składany"},
+    {t:"Bez znaczenia"}
+  ]
+},
+{
+  q:"Jaki kolor smartfona preferujesz?",
+  opts:[
+    {t:"Jasny (biały, srebrny)"},
+    {t:"Klasyczny (czarny, szary)"},
+    {t:"Wyrazisty (czerwony, niebieski, żółty)"},
+    {t:"Bez znaczenia, będzie w etui"}
+  ]
+},
+{
+  q:"Jaki wyświetlacz preferujesz?",
+  opts:[
+    {t:"OLED / AMOLED (soczyste kolory)"},
+    {t:"IPS (spokojniejszy)"},
+    {t:"Wszystko mi jedno, nie znam się"}
+  ]
+},
+{
+  q:"Jakie odświeżanie ekranu jest Ci potrzebne?",
+  opts:[
+    {t:"60 Hz (standard)"},
+    {t:"90 Hz (kompromis)"},
+    {t:"120 Hz i więcej (ultrapłynnie)"},
+    {t:"Adaptacyjne (LTPO)"}
+  ]
+},
+{
+  q:"Jaką rolę odgrywa dla Ciebie aparat?",
+  opts:[
+    {t:"Główne kryterium wyboru"},
+    {t:"Ważny, ale bez przesady"},
+    {t:"Potrzebny tylko do prostych zdjęć"},
+    {t:"W ogóle nieważny"}
+  ]
+},
+{
+  q:"Czy zamierzasz grać na smartfonie?",
+  opts:[
+    {t:"Tak, w wymagające gry AAA"},
+    {t:"Tak, ale w proste gry"},
+    {t:"Rzadko, dla rozrywki"},
+    {t:"Gry mnie nie interesują"}
+  ]
+},
+{
+  q:"Czy ważny jest dla Ciebie poziom ochrony przed wodą i pyłem (IP)?",
+  opts:[
+    {t:"Koniecznie IP68 (pełna ochrona)"},
+    {t:"Potrzebuję prawdziwego \"pancernika\""},
+    {t:"Niezbyt istotne"}
+  ]
+},
+{
+  q:"Do czego najczęściej używasz smartfona?",
+  opts:[
+    {t:"Praca i komunikatory"},
+    {t:"Social media i wideo"},
+    {t:"Gry"},
+    {t:"Tworzenie zdjęć i filmów"},
+    {t:"Nawigacja, muzyka, po trochu wszystkiego"}
+  ]
+},
+{
+  q:"Jak bardzo Twoje oczy są wrażliwe na migotanie ekranu?",
+  opts:[
+    {t:"Oczy szybko się męczą"},
+    {t:"Wolę IPS"},
+    {t:"Nie zauważam / nie jestem pewien"}
+  ]
+},
+{
+  q:"Co jest ważniejsze w baterii?",
+  opts:[
+    {t:"Maksymalna wytrzymałość baterii"},
+    {t:"Szybkość ładowania"},
+    {t:"Trwałość akumulatora"},
+    {t:"Wystarczy na jeden dzień"}
+  ]
+},
+{
+  q:"Masz jakieś preferencje co do marki?",
+  opts:[
+    {t:"Apple"},
+    {t:"Samsung"},
+    {t:"Xiaomi / Redmi / POCO"},
+    {t:"Motorola"},
+    {t:"Google Pixel"},
+    {t:"OnePlus"},
+    {t:"Realme"},
+    {t:"OPPO"},
+    {t:"Vivo"},
+    {t:"Honor"},
+    {t:"Nothing"},
+    {t:"Sony Xperia"},
+    {t:"Gamingowy (ASUS ROG / RedMagic)"},
+    {t:"Pancerny, wytrzymały"},
+    {t:"Bez znaczenia, liczą się parametry"}
+  ]
+},
+{
+  q:"Ile pamięci potrzebujesz?",
+  opts:[
+    {t:"128 GB"},
+    {t:"256 GB"},
+    {t:"512 GB"},
+    {t:"1 TB"},
+    {t:"Bez znaczenia"}
+  ]
+},
+{
+  q:"Twój główny priorytet?",
+  opts:[
+    {t:"Niezawodny koń roboczy"},
+    {t:"Najlepszy stosunek ceny do jakości"},
+    {t:"Najmocniejszy flagowiec"},
+    {t:"Najlepszy do zdjęć i wideo"},
+    {t:"Kompaktowy i wygodny"},
+    {t:"Stylowy dodatek"}
+  ]
+},
+{
+  q:"Jak często zwykle zmieniasz smartfon?",
+  opts:[
+    {t:"Raz w roku"},
+    {t:"Co 2–3 lata"},
+    {t:"Co 5 lat lub rzadziej"},
+    {t:"Gdy się zepsuje"}
+  ]
+}
+];
+
+/* ============ PEŁNA BAZA SMARTFONÓW — RYNEK POLSKI (lato 2026) ============
+   priceTier: 0=do800zł, 1=800-1800zł, 2=1800-3500zł, 3=3500-6000zł, 4=powyżej6000zł
+   size: compact | standard | large | fold
+   display: oled | ips     refresh: Hz     ltpo: adaptacyjna częstotliwość
+   cameraScore/gamingScore: 0-3   ip68/rugged/pwmSafe/fastCharge/enduranceBattery/longevitySupport: bool
+   brand: dopasowanie do pytania o markę
+   tags: value | flagship | allround | compact | stylish | fold | work | social | gaming | photo
+*/
+const PHONES = [
+// APPLE
+{name:"iPhone SE (2022)", brand:"apple", priceTier:1, size:"compact", display:"ips", refresh:60, ltpo:false, cameraScore:0, gamingScore:1, ip68:false, longevitySupport:true, tags:["work","value","compact"]},
+{name:"iPhone 16e", brand:"apple", priceTier:2, size:"compact", display:"oled", refresh:60, ltpo:false, cameraScore:1, gamingScore:1, ip68:true, longevitySupport:true, tags:["work","value","compact"]},
+{name:"iPhone 16", brand:"apple", priceTier:3, size:"compact", display:"oled", refresh:60, ltpo:false, cameraScore:1, gamingScore:1, ip68:true, longevitySupport:true, tags:["allround","compact"]},
+{name:"iPhone 17", brand:"apple", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:2, ip68:true, longevitySupport:true, tags:["allround"]},
+{name:"iPhone 16 Plus", brand:"apple", priceTier:3, size:"large", display:"oled", refresh:60, ltpo:false, cameraScore:1, gamingScore:2, ip68:true, longevitySupport:true, tags:["allround"]},
+{name:"iPhone 17 Pro", brand:"apple", priceTier:4, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, longevitySupport:true, tags:["flagship","photo"]},
+{name:"iPhone 17 Pro Max", brand:"apple", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:3, ip68:true, longevitySupport:true, tags:["flagship","photo"]},
+// SAMSUNG
+{name:"Samsung Galaxy A16 5G", brand:"samsung", priceTier:0, size:"standard", display:"oled", refresh:90, ltpo:false, cameraScore:0, gamingScore:0, ip68:false, longevitySupport:true, tags:["value","work"]},
+{name:"Samsung Galaxy A36 5G", brand:"samsung", priceTier:1, size:"standard", display:"oled", refresh:90, ltpo:false, cameraScore:1, gamingScore:1, ip68:true, tags:["value"]},
+{name:"Samsung Galaxy A56 5G", brand:"samsung", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:true, longevitySupport:true, tags:["value","allround"]},
+{name:"Samsung Galaxy A57 5G", brand:"samsung", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, longevitySupport:true, tags:["value","allround"]},
+{name:"Samsung Galaxy S25 FE", brand:"samsung", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:2, ip68:true, tags:["value","flagship"]},
+{name:"Samsung Galaxy S26", brand:"samsung", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:2, gamingScore:2, ip68:true, tags:["flagship","allround"]},
+{name:"Samsung Galaxy Z Flip7", brand:"samsung", priceTier:3, size:"fold", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, tags:["stylish","fold","compact"]},
+{name:"Samsung Galaxy Z Fold7", brand:"samsung", priceTier:4, size:"fold", display:"oled", refresh:120, ltpo:true, cameraScore:2, gamingScore:2, ip68:true, tags:["stylish","fold","flagship"]},
+{name:"Samsung Galaxy Z Fold8", brand:"samsung", priceTier:4, size:"fold", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, tags:["stylish","fold","flagship"]},
+{name:"Samsung Galaxy S26 Ultra", brand:"samsung", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:3, ip68:true, tags:["flagship","photo"]},
+// XIAOMI / REDMI / POCO
+{name:"Redmi A5", brand:"xiaomi", priceTier:0, size:"compact", display:"ips", refresh:60, ltpo:false, cameraScore:0, gamingScore:0, ip68:false, tags:["value"]},
+{name:"Redmi Note 15", brand:"xiaomi", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:false, tags:["value"]},
+{name:"Redmi Note 15 Pro+", brand:"xiaomi", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, fastCharge:true, enduranceBattery:true, tags:["value","photo"]},
+{name:"POCO X8 Pro Max", brand:"xiaomi", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:2, ip68:true, enduranceBattery:true, tags:["value","gaming"]},
+{name:"POCO F8 Pro", brand:"xiaomi", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:3, ip68:false, fastCharge:true, tags:["value","gaming"]},
+{name:"Xiaomi 17T", brand:"xiaomi", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:2, ip68:true, fastCharge:true, tags:["allround","photo"]},
+{name:"Xiaomi 17T Pro", brand:"xiaomi", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, fastCharge:true, tags:["flagship","photo"]},
+{name:"Xiaomi 17 Ultra", brand:"xiaomi", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:3, ip68:true, tags:["flagship","photo"]},
+// MOTOROLA
+{name:"Moto G55", brand:"motorola", priceTier:0, size:"standard", display:"ips", refresh:120, ltpo:false, cameraScore:0, gamingScore:1, ip68:false, enduranceBattery:true, tags:["value"]},
+{name:"Moto G85", brand:"motorola", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:false, tags:["value","stylish"]},
+{name:"Motorola Edge 50 Neo", brand:"motorola", priceTier:1, size:"compact", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:true, tags:["stylish","compact"]},
+{name:"Motorola Edge 60 Fusion", brand:"motorola", priceTier:1, size:"standard", display:"oled", refresh:144, ltpo:false, cameraScore:1, gamingScore:1, ip68:true, tags:["value","stylish"]},
+{name:"Motorola Edge 60 Pro", brand:"motorola", priceTier:2, size:"standard", display:"oled", refresh:144, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, tags:["stylish"]},
+{name:"Motorola Razr 50", brand:"motorola", priceTier:2, size:"fold", display:"oled", refresh:90, ltpo:false, cameraScore:1, gamingScore:1, ip68:false, tags:["stylish","fold","compact"]},
+{name:"Motorola Edge 60 Ultra", brand:"motorola", priceTier:3, size:"large", display:"oled", refresh:144, ltpo:false, cameraScore:2, gamingScore:2, ip68:true, tags:["stylish","flagship"]},
+{name:"Motorola Razr 60 Ultra", brand:"motorola", priceTier:3, size:"fold", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:false, tags:["stylish","fold","flagship"]},
+// GOOGLE PIXEL
+{name:"Google Pixel 9a", brand:"pixel", priceTier:2, size:"compact", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, longevitySupport:true, tags:["value","photo","compact"]},
+{name:"Google Pixel 10a", brand:"pixel", priceTier:2, size:"compact", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, longevitySupport:true, tags:["value","photo","compact"]},
+{name:"Google Pixel 9 Pro", brand:"pixel", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, longevitySupport:true, tags:["flagship","photo"]},
+{name:"Google Pixel 10 Pro", brand:"pixel", priceTier:4, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, longevitySupport:true, tags:["flagship","photo"]},
+{name:"Google Pixel 10 Pro XL", brand:"pixel", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, longevitySupport:true, tags:["flagship","photo"]},
+// ONEPLUS
+{name:"OnePlus Nord 5", brand:"oneplus", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:2, ip68:false, fastCharge:true, tags:["value"]},
+{name:"OnePlus 13R", brand:"oneplus", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:2, ip68:true, fastCharge:true, tags:["value","gaming"]},
+{name:"OnePlus 15", brand:"oneplus", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:2, gamingScore:3, ip68:true, fastCharge:true, tags:["flagship"]},
+// REALME
+{name:"Realme C75", brand:"realme", priceTier:0, size:"standard", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:0, ip68:true, tags:["value"]},
+{name:"Realme 15 Pro", brand:"realme", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:false, tags:["value","photo"]},
+{name:"Realme GT7 Pro", brand:"realme", priceTier:2, size:"standard", display:"oled", refresh:144, ltpo:false, cameraScore:2, gamingScore:3, ip68:false, enduranceBattery:true, tags:["value","gaming"]},
+{name:"Realme GT8", brand:"realme", priceTier:3, size:"standard", display:"oled", refresh:144, ltpo:false, cameraScore:2, gamingScore:3, ip68:true, tags:["flagship","gaming"]},
+// OPPO
+{name:"OPPO A5", brand:"oppo", priceTier:0, size:"compact", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:0, ip68:true, tags:["value"]},
+{name:"OPPO Reno14", brand:"oppo", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, tags:["stylish","photo"]},
+{name:"OPPO Reno15 FS", brand:"oppo", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, enduranceBattery:true, tags:["stylish","photo"]},
+{name:"OPPO Find X9 Ultra", brand:"oppo", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, tags:["flagship","photo"]},
+// VIVO
+{name:"Vivo Y29", brand:"vivo", priceTier:0, size:"standard", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:0, ip68:false, tags:["value"]},
+{name:"Vivo V40", brand:"vivo", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, tags:["stylish","photo"]},
+{name:"Vivo X200 Pro", brand:"vivo", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, tags:["flagship","photo"]},
+// HONOR
+{name:"Honor X7c", brand:"honor", priceTier:0, size:"standard", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:0, ip68:false, pwmSafe:true, tags:["value"]},
+{name:"Honor 400", brand:"honor", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:false, pwmSafe:true, tags:["value","photo"]},
+{name:"Honor 400 Pro", brand:"honor", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:2, ip68:false, pwmSafe:true, tags:["value","photo"]},
+{name:"Honor Magic7 Lite", brand:"honor", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:false, rugged:true, pwmSafe:true, tags:["value"]},
+{name:"Honor Magic8 Pro", brand:"honor", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, pwmSafe:true, enduranceBattery:true, fastCharge:true, tags:["flagship","photo"]},
+// NOTHING & CMF
+{name:"CMF Phone 2", brand:"nothing", priceTier:0, size:"compact", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:1, ip68:false, tags:["value","stylish"]},
+{name:"Nothing Phone (2a)", brand:"nothing", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:false, tags:["stylish","value"]},
+{name:"Nothing Phone (2)", brand:"nothing", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:2, ip68:false, tags:["stylish"]},
+{name:"Nothing Phone (3)", brand:"nothing", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:2, ip68:true, tags:["stylish","flagship"]},
+// SONY
+{name:"Sony Xperia 10 VII", brand:"sony", priceTier:2, size:"compact", display:"oled", refresh:60, ltpo:false, cameraScore:1, gamingScore:1, ip68:true, tags:["value","compact"]},
+{name:"Sony Xperia 1 VII", brand:"sony", priceTier:4, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, tags:["flagship","photo"]},
+// ZABEZPIECZONE (RUGGED)
+{name:"CAT S75", brand:"rugged", priceTier:2, size:"standard", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:1, ip68:true, rugged:true, tags:["value"]},
+{name:"Ulefone Armor 27 Pro", brand:"rugged", priceTier:2, size:"large", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:1, ip68:true, rugged:true, tags:["value"]},
+{name:"Doogee V Max", brand:"rugged", priceTier:2, size:"large", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:1, ip68:true, rugged:true, enduranceBattery:true, tags:["value"]},
+// GAMINGOWE
+{name:"ASUS ROG Phone 9", brand:"gaming", priceTier:3, size:"large", display:"oled", refresh:165, ltpo:false, cameraScore:1, gamingScore:3, ip68:false, fastCharge:true, tags:["gaming","flagship"]},
+{name:"RedMagic 10 Pro", brand:"gaming", priceTier:3, size:"large", display:"oled", refresh:144, ltpo:false, cameraScore:1, gamingScore:3, ip68:false, fastCharge:true, tags:["gaming","flagship"]}
+];
+
+const BRAND_BY_ANSWER = ["apple","samsung","xiaomi","motorola","pixel","oneplus","realme","oppo","vivo","honor","nothing","sony","gaming","rugged"];
+const USAGE_TAG = ["work","social","gaming","photo","allround"];
+
+/* ============ SILNIK DOBORU ============ */
+let current = 0;
+let answers = new Array(QUESTIONS.length).fill(null);
+let resultCache = null;
+
+// PODMIEŃ NA SWÓJ LINK PARTNERSKI (jeden wspólny link dla wszystkich modeli na razie)
+const AFFILIATE_LINK = "https://s.click.aliexpress.com/e/_EQMrGa2";
+
+function show(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+}
+function setBattery(pct){
+  document.getElementById('battFill').style.width = pct+'%';
+  document.getElementById('battPct').textContent = Math.round(pct)+'%';
+  const shell = document.getElementById('battShell');
+  if(shell){
+    shell.classList.remove('battery-complete');
+    if(pct >= 100){ void shell.offsetWidth; shell.classList.add('battery-complete'); }
+  }
+}
+function updateClock(){
+  const el = document.getElementById('statusTime');
+  if(!el) return;
+  const now = new Date();
+  el.textContent = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
+}
+updateClock();
+setInterval(updateClock, 15000);
+
+/* Lekki 3D-tilt ramki telefonu za kursorem (tylko desktop) */
+(function initTilt(){
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isTouch = window.matchMedia && window.matchMedia('(hover: none)').matches;
+  const phoneEl = document.querySelector('.phone');
+  if(!phoneEl) return;
+  phoneEl.addEventListener('animationend', (e)=>{ if(e.animationName === 'phoneEntrance') phoneEl.style.animation = 'none'; });
+  if(prefersReduced || isTouch) return;
+  const stageEl = document.querySelector('.stage');
+  if(!stageEl) return;
+  stageEl.addEventListener('mousemove', (e)=>{
+    const rect = phoneEl.getBoundingClientRect();
+    const relX = (e.clientX - rect.left) / rect.width - 0.5;
+    const relY = (e.clientY - rect.top) / rect.height - 0.5;
+    const maxTilt = 6;
+    phoneEl.style.setProperty('--tiltY', (relX * maxTilt).toFixed(2) + 'deg');
+    phoneEl.style.setProperty('--tiltX', (relY * -maxTilt).toFixed(2) + 'deg');
+  });
+  stageEl.addEventListener('mouseleave', ()=>{
+    phoneEl.style.setProperty('--tiltX', '0deg');
+    phoneEl.style.setProperty('--tiltY', '0deg');
+  });
+})();
+
+function startQuiz(){
+  current = 0;
+  answers = new Array(QUESTIONS.length).fill(null);
+  show('view-quiz');
+  renderQuestion();
+}
+
+function restartQuiz(){
+  current = 0;
+  answers = new Array(QUESTIONS.length).fill(null);
+  resultCache = null;
+  setBattery(0);
+  show('view-intro');
+}
+
+function renderDots(){
+  const dotsEl = document.getElementById('dots');
+  dotsEl.innerHTML='';
+  const total = QUESTIONS.length;
+  const windowSize = 5;
+  let start = Math.max(0, Math.min(current - Math.floor(windowSize/2), total-windowSize));
+  for(let i=start;i<Math.min(total,start+windowSize);i++){
+    const d = document.createElement('span');
+    if(i===current) d.className='active';
+    dotsEl.appendChild(d);
+  }
+}
+
+function renderQuestion(dir){
+  const item = QUESTIONS[current];
+  document.getElementById('qcounter').textContent = `PYTANIE ${current+1} Z ${QUESTIONS.length}`;
+  document.getElementById('qtitle').textContent = item.q;
+  const optWrap = document.getElementById('qoptions');
+  optWrap.innerHTML='';
+  item.opts.forEach((o, idx)=>{
+    const b = document.createElement('button');
+    b.className = 'option' + (answers[current]===idx ? ' selected':'');
+    b.textContent = o.t;
+    b.onclick = ()=> selectOption(idx);
+    optWrap.appendChild(b);
+  });
+  document.getElementById('backBtn').classList.toggle('show', current>0);
+  renderDots();
+  setBattery((current/QUESTIONS.length)*100);
+
+  if(dir){
+    const wrap = document.getElementById('qWrap');
+    wrap.classList.remove('dir-fwd','dir-back');
+    void wrap.offsetWidth;
+    wrap.classList.add(dir === 'back' ? 'dir-back' : 'dir-fwd');
+  }
+}
+
+function selectOption(idx){
+  answers[current] = idx;
+  renderQuestion();
+  if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  setTimeout(()=>{
+    if(current < QUESTIONS.length-1){
+      current++;
+      renderQuestion('fwd');
+    } else {
+      setBattery(100);
+      beginAnalysis();
+    }
+  }, 320);
+}
+
+function goBack(){
+  if(current>0){ current--; renderQuestion('back'); }
+}
+
+function scorePhone(p){
+  let s = 0;
+  const budget = answers[0], size = answers[1], display = answers[3], refresh = answers[4],
+        camera = answers[5], gaming = answers[6], protection = answers[7], usage = answers[8],
+        eyes = answers[9], battery = answers[10], brand = answers[11], memory = answers[12],
+        priority = answers[13], freq = answers[14];
+
+  if(budget !== null){
+    if(budget === 4){ s += p.priceTier * 0.6; }
+    else {
+      const diff = Math.abs(p.priceTier - budget);
+      s += Math.max(-12, 6 - diff * 4);
+    }
+  }
+  if(size !== null && size !== 4){
+    const sizeMap = ["compact","standard","large","fold"];
+    if(p.size === sizeMap[size]) s += 3;
+  }
+  if(display === 0 && p.display === "oled") s += 1;
+  if(display === 1 && p.display === "ips") s += 2;
+  if(refresh !== null){
+    if(refresh === 0 && p.refresh <= 60) s += 1;
+    if(refresh === 1 && p.refresh >= 90 && p.refresh < 120) s += 1;
+    if(refresh === 2 && p.refresh >= 120) s += 1;
+    if(refresh === 3 && p.ltpo) s += 2;
+  }
+  if(camera === 0) s += p.cameraScore * 2.5;
+  else if(camera === 1) s += p.cameraScore * 1.2;
+  else if(camera === 2 && p.cameraScore <= 1) s += 1;
+  else if(camera === 3 && p.cameraScore === 0) s += 0.5;
+  if(gaming === 0) s += p.gamingScore * 2.5;
+  else if(gaming === 1) s += p.gamingScore * 1;
+  else if(gaming === 2) s += p.gamingScore * 0.5;
+  if(protection === 0){ s += p.ip68 ? 2 : -1; }
+  if(protection === 1){ s += p.rugged ? 6 : -2; }
+  if(usage !== null && p.tags.includes(USAGE_TAG[usage])) s += 1.5;
+  if(eyes === 0 && p.pwmSafe) s += 2;
+  if(battery === 0 && p.enduranceBattery) s += 2;
+  if(battery === 1 && p.fastCharge) s += 2;
+  if(battery === 2 && p.longevitySupport) s += 1;
+  if(brand !== null && brand < BRAND_BY_ANSWER.length && p.brand === BRAND_BY_ANSWER[brand]) s += 6;
+  if((memory === 2 || memory === 3) && p.priceTier >= 3) s += 0.5;
+  if(priority === 0 && p.tags.includes("allround")) s += 2;
+  if(priority === 1 && p.tags.includes("value")) s += 2.5;
+  if(priority === 2 && p.tags.includes("flagship")) s += 2;
+  if(priority === 3 && p.cameraScore >= 2) s += 2;
+  if(priority === 4 && p.size === "compact") s += 2;
+  if(priority === 5 && p.tags.includes("stylish")) s += 2;
+  if(freq === 0 && p.tags.includes("flagship")) s += 1;
+  if(freq === 2 && p.longevitySupport) s += 2;
+  if(freq === 3 && (p.rugged || p.tags.includes("value"))) s += 1;
+
+  return s;
+}
+
+function buildResult(){
+  const scored = PHONES.map(p => ({ phone: p, score: scorePhone(p) })).sort((a, b) => b.score - a.score);
+  const brandChosen = answers[11] !== null && answers[11] < BRAND_BY_ANSWER.length;
+  const picked = [];
+  const seenBrand = new Set();
+  for(const item of scored){
+    if(picked.length >= 3) break;
+    if(!brandChosen && seenBrand.has(item.phone.brand)) continue;
+    picked.push(item.phone);
+    seenBrand.add(item.phone.brand);
+  }
+  if(picked.length < 3){
+    for(const item of scored){
+      if(picked.length >= 3) break;
+      if(!picked.includes(item.phone)) picked.push(item.phone);
+    }
+  }
+
+  const taglineFor = (p) => {
+    if(p.tags.includes("flagship")) return "Flagowiec";
+    if(p.tags.includes("value")) return "Najlepszy stosunek ceny do jakości";
+    if(p.tags.includes("gaming")) return "Do gier";
+    if(p.tags.includes("photo")) return "Mocny aparat";
+    if(p.tags.includes("stylish")) return "Stylowy wybór";
+    if(p.rugged) return "Niezniszczalny";
+    return "Dobry balans";
+  };
+  const reasonFor = (p) => {
+    const bits = [];
+    if(p.cameraScore >= 2) bits.push("mocny aparat");
+    if(p.gamingScore >= 2) bits.push("dobry do gier");
+    if(p.rugged) bits.push("wzmocniona obudowa na trudne warunki");
+    else if(p.ip68) bits.push("ochrona przed wodą i pyłem IP68");
+    if(p.enduranceBattery) bits.push("pojemna bateria");
+    if(p.fastCharge) bits.push("szybkie ładowanie");
+    if(p.ltpo) bits.push("płynny, adaptacyjny ekran");
+    if(p.longevitySupport) bits.push("długie wsparcie aktualizacji");
+    if(p.pwmSafe) bits.push("bezpieczny dla zmęczonych oczu");
+    if(p.tags.includes("stylish")) bits.push("charakterystyczny design");
+    if(bits.length === 0) bits.push("zbalansowane parametry w swojej cenie");
+    return "Pasuje do Twoich odpowiedzi: " + bits.slice(0,3).join(", ") + ".";
+  };
+
+  return {
+    summary: "Na podstawie Twoich odpowiedzi porównaliśmy budżet, parametry i priorytety z całą bazą modeli 2026 — oto trzy, które pasują najlepiej.",
+    items: picked.map(p => ({ name: p.name, tagline: taglineFor(p), reason: reasonFor(p) }))
+  };
+}
+
+function beginAnalysis(){
+  show('view-analyzing');
+  const bar = document.getElementById('analyzeBar');
+  const sub = document.getElementById('analyzingSub');
+  requestAnimationFrame(()=> bar.style.width='92%');
+  const msgs = ["Porównuję z bazą aktualnych modeli", "Uwzględniam budżet i priorytety", "Tworzę TOP-3 zestawienie"];
+  let i=0;
+  const interval = setInterval(()=>{ i=(i+1)%msgs.length; sub.textContent = msgs[i]; }, 700);
+
+  resultCache = buildResult();
+
+  setTimeout(()=>{
+    clearInterval(interval);
+    bar.style.width='100%';
+    setTimeout(()=>{
+      renderResult();
+      show('view-result');
+      fireConfetti();
+    }, 400);
+  }, 2200);
+}
+
+function fireConfetti(){
+  const host = document.querySelector('.screen');
+  if(!host) return;
+  const colors = ['var(--teal)', '#7EE8DB', 'var(--navy)', '#3DD68C'];
+  const count = 22;
+  for(let i=0; i<count; i++){
+    const p = document.createElement('span');
+    p.className = 'confetti-piece';
+    const angle = (Math.random() * 360) * Math.PI/180;
+    const dist = 60 + Math.random()*90;
+    p.style.setProperty('--tx', Math.cos(angle)*dist + 'px');
+    p.style.setProperty('--ty', Math.sin(angle)*dist - 40 + 'px');
+    p.style.setProperty('--rot', (Math.random()*520 - 260) + 'deg');
+    p.style.background = colors[i % colors.length];
+    p.style.left = (45 + Math.random()*10) + '%';
+    p.style.top = '30%';
+    p.style.animationDelay = (Math.random()*0.15) + 's';
+    host.appendChild(p);
+    setTimeout(()=> p.remove(), 1400);
+  }
+}
+
+function renderResult(){
+  const res = resultCache || buildResult();
+  document.getElementById('resultSummary').textContent = res.summary;
+  const wrap = document.getElementById('phoneCards');
+  wrap.innerHTML='';
+  res.items.slice(0,3).forEach((p, i)=>{
+    const card = document.createElement('div');
+    card.className='phone-card';
+    card.style.setProperty('--card-delay', (i * 0.12) + 's');
+    card.innerHTML = `
+      <span class="rank">№${i+1}</span>
+      <h3>${escapeHtml(p.name)}</h3>
+      <div class="tagline">${escapeHtml(p.tagline||'')}</div>
+      <p>${escapeHtml(p.reason||'')}</p>
+      <a class="buy-btn" href="${AFFILIATE_LINK}" target="_blank" rel="noopener sponsored">Sprawdź na AliExpress →</a>
+    `;
+    wrap.appendChild(card);
+  });
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+</script>
+</body>
+</html>
