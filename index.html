@@ -454,23 +454,11 @@ const QUESTIONS = [
   ]
 },
 {
-  q:"Masz jakieś preferencje co do marki?",
+  q:"Jaka platforma jest Ci potrzebna?",
   opts:[
-    {t:"Apple"},
-    {t:"Samsung"},
-    {t:"Xiaomi / Redmi / POCO"},
-    {t:"Motorola"},
-    {t:"Google Pixel"},
-    {t:"OnePlus"},
-    {t:"Realme"},
-    {t:"OPPO"},
-    {t:"Vivo"},
-    {t:"Honor"},
-    {t:"Nothing"},
-    {t:"Sony Xperia"},
-    {t:"Gamingowy (ASUS ROG / RedMagic)"},
-    {t:"Pancerny, wytrzymały"},
-    {t:"Bez znaczenia, liczą się parametry"}
+    {t:"iOS (Apple)"},
+    {t:"Android (dowolna marka)"},
+    {t:"Bez znaczenia"}
   ]
 },
 {
@@ -515,13 +503,16 @@ const QUESTIONS = [
 */
 const PHONES = [
 // APPLE
-{name:"iPhone SE (2022)", brand:"apple", priceTier:1, size:"compact", display:"ips", refresh:60, ltpo:false, cameraScore:0, gamingScore:1, ip68:false, longevitySupport:true, tags:["work","value","compact"]},
 {name:"iPhone 16e", brand:"apple", priceTier:2, size:"compact", display:"oled", refresh:60, ltpo:false, cameraScore:1, gamingScore:1, ip68:true, longevitySupport:true, tags:["work","value","compact"]},
 {name:"iPhone 16", brand:"apple", priceTier:3, size:"compact", display:"oled", refresh:60, ltpo:false, cameraScore:1, gamingScore:1, ip68:true, longevitySupport:true, tags:["allround","compact"]},
 {name:"iPhone 17", brand:"apple", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:2, ip68:true, longevitySupport:true, tags:["allround"]},
 {name:"iPhone 16 Plus", brand:"apple", priceTier:3, size:"large", display:"oled", refresh:60, ltpo:false, cameraScore:1, gamingScore:2, ip68:true, longevitySupport:true, tags:["allround"]},
 {name:"iPhone 17 Pro", brand:"apple", priceTier:4, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, longevitySupport:true, tags:["flagship","photo"]},
 {name:"iPhone 17 Pro Max", brand:"apple", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:3, ip68:true, longevitySupport:true, tags:["flagship","photo"]},
+// NOWOŚCI WRZEŚNIA 2026 (premiera Apple 9 września)
+{name:"iPhone 18 Pro", brand:"apple", priceTier:4, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:3, ip68:true, longevitySupport:true, fastCharge:true, tags:["flagship","photo"]},
+{name:"iPhone 18 Pro Max", brand:"apple", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:3, ip68:true, longevitySupport:true, fastCharge:true, tags:["flagship","photo"]},
+{name:"iPhone Fold", brand:"apple", priceTier:4, size:"fold", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:false, longevitySupport:true, tags:["stylish","fold","flagship"]},
 // SAMSUNG
 {name:"Samsung Galaxy A16 5G", brand:"samsung", priceTier:0, size:"standard", display:"oled", refresh:90, ltpo:false, cameraScore:0, gamingScore:0, ip68:false, longevitySupport:true, tags:["value","work"]},
 {name:"Samsung Galaxy A36 5G", brand:"samsung", priceTier:1, size:"standard", display:"oled", refresh:90, ltpo:false, cameraScore:1, gamingScore:1, ip68:true, tags:["value"]},
@@ -537,11 +528,15 @@ const PHONES = [
 {name:"Redmi A5", brand:"xiaomi", priceTier:0, size:"compact", display:"ips", refresh:60, ltpo:false, cameraScore:0, gamingScore:0, ip68:false, tags:["value"]},
 {name:"Redmi Note 15", brand:"xiaomi", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:false, tags:["value"]},
 {name:"Redmi Note 15 Pro+", brand:"xiaomi", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, fastCharge:true, enduranceBattery:true, tags:["value","photo"]},
+{name:"Redmi K100", brand:"xiaomi", priceTier:2, size:"standard", display:"oled", refresh:144, ltpo:false, cameraScore:2, gamingScore:3, ip68:false, fastCharge:true, tags:["value","gaming"]},
+{name:"Redmi K100 Pro", brand:"xiaomi", priceTier:3, size:"standard", display:"oled", refresh:144, ltpo:true, cameraScore:2, gamingScore:3, ip68:true, fastCharge:true, tags:["value","gaming","flagship"]},
 {name:"POCO X8 Pro Max", brand:"xiaomi", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:2, ip68:true, enduranceBattery:true, tags:["value","gaming"]},
 {name:"POCO F8 Pro", brand:"xiaomi", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:3, ip68:false, fastCharge:true, tags:["value","gaming"]},
 {name:"Xiaomi 17T", brand:"xiaomi", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:2, ip68:true, fastCharge:true, tags:["allround","photo"]},
 {name:"Xiaomi 17T Pro", brand:"xiaomi", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, fastCharge:true, tags:["flagship","photo"]},
 {name:"Xiaomi 17 Ultra", brand:"xiaomi", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:3, ip68:true, tags:["flagship","photo"]},
+{name:"Xiaomi 18 Pro", brand:"xiaomi", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:3, ip68:true, fastCharge:true, tags:["flagship","photo"]},
+{name:"Xiaomi 18 Fold", brand:"xiaomi", priceTier:4, size:"fold", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:false, tags:["flagship","stylish","fold"]},
 // MOTOROLA
 {name:"Moto G55", brand:"motorola", priceTier:0, size:"standard", display:"ips", refresh:120, ltpo:false, cameraScore:0, gamingScore:1, ip68:false, enduranceBattery:true, tags:["value"]},
 {name:"Moto G85", brand:"motorola", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:false, tags:["value","stylish"]},
@@ -571,10 +566,13 @@ const PHONES = [
 {name:"OPPO Reno14", brand:"oppo", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, tags:["stylish","photo"]},
 {name:"OPPO Reno15 FS", brand:"oppo", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, enduranceBattery:true, tags:["stylish","photo"]},
 {name:"OPPO Find X9 Ultra", brand:"oppo", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, tags:["flagship","photo"]},
+{name:"OPPO Find X10", brand:"oppo", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, fastCharge:true, tags:["flagship","photo"]},
 // VIVO
 {name:"Vivo Y29", brand:"vivo", priceTier:0, size:"standard", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:0, ip68:false, tags:["value"]},
 {name:"Vivo V40", brand:"vivo", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, tags:["stylish","photo"]},
 {name:"Vivo X200 Pro", brand:"vivo", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, tags:["flagship","photo"]},
+{name:"Vivo X500", brand:"vivo", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, enduranceBattery:true, tags:["flagship","photo"]},
+{name:"iQOO 16", brand:"vivo", priceTier:3, size:"standard", display:"oled", refresh:144, ltpo:true, cameraScore:2, gamingScore:3, ip68:true, fastCharge:true, tags:["gaming","flagship"]},
 // HONOR
 {name:"Honor X7c", brand:"honor", priceTier:0, size:"standard", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:0, ip68:false, pwmSafe:true, tags:["value"]},
 {name:"Honor 400", brand:"honor", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:false, pwmSafe:true, tags:["value","photo"]},
@@ -584,7 +582,6 @@ const PHONES = [
 // NOTHING & CMF
 {name:"CMF Phone 2", brand:"nothing", priceTier:0, size:"compact", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:1, ip68:false, tags:["value","stylish"]},
 {name:"Nothing Phone (2a)", brand:"nothing", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:false, tags:["stylish","value"]},
-{name:"Nothing Phone (2)", brand:"nothing", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:2, ip68:false, tags:["stylish"]},
 {name:"Nothing Phone (3)", brand:"nothing", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:2, ip68:true, tags:["stylish","flagship"]},
 // SONY
 {name:"Sony Xperia 10 VII", brand:"sony", priceTier:2, size:"compact", display:"oled", refresh:60, ltpo:false, cameraScore:1, gamingScore:1, ip68:true, tags:["value","compact"]},
@@ -598,7 +595,6 @@ const PHONES = [
 {name:"RedMagic 10 Pro", brand:"gaming", priceTier:3, size:"large", display:"oled", refresh:144, ltpo:false, cameraScore:1, gamingScore:3, ip68:false, fastCharge:true, tags:["gaming","flagship"]}
 ];
 
-const BRAND_BY_ANSWER = ["apple","samsung","xiaomi","motorola","pixel","oneplus","realme","oppo","vivo","honor","nothing","sony","gaming","rugged"];
 const USAGE_TAG = ["work","social","gaming","photo","allround"];
 
 /* ============ SILNIK DOBORU ============ */
@@ -607,7 +603,7 @@ let answers = new Array(QUESTIONS.length).fill(null);
 let resultCache = null;
 
 // PODMIEŃ NA SWÓJ LINK PARTNERSKI (jeden wspólny link dla wszystkich modeli na razie)
-const AFFILIATE_LINK = "https://s.click.aliexpress.com/e/_EQMrGa2";
+const AFFILIATE_LINK = "https://s.click.aliexpress.com/e/_Eu0atZs";
 
 function show(id){
   document.querySelectorAll('.view').forEach(v=>v.classList.add('hidden'));
@@ -767,7 +763,6 @@ function scorePhone(p){
   if(battery === 0 && p.enduranceBattery) s += 2;
   if(battery === 1 && p.fastCharge) s += 2;
   if(battery === 2 && p.longevitySupport) s += 1;
-  if(brand !== null && brand < BRAND_BY_ANSWER.length && p.brand === BRAND_BY_ANSWER[brand]) s += 6;
   if((memory === 2 || memory === 3) && p.priceTier >= 3) s += 0.5;
   if(priority === 0 && p.tags.includes("allround")) s += 2;
   if(priority === 1 && p.tags.includes("value")) s += 2.5;
@@ -783,15 +778,22 @@ function scorePhone(p){
 }
 
 function buildResult(){
-  const scored = PHONES.map(p => ({ phone: p, score: scorePhone(p) })).sort((a, b) => b.score - a.score);
-  const brandChosen = answers[11] !== null && answers[11] < BRAND_BY_ANSWER.length;
+  // Twardy filtr platformy: iOS — tylko Apple, Android — wszystko poza Apple
+  const platform = answers[11]; // 0=iOS, 1=Android, 2=bez znaczenia
+  let pool = PHONES;
+  if(platform === 0) pool = PHONES.filter(p => p.brand === 'apple');
+  else if(platform === 1) pool = PHONES.filter(p => p.brand !== 'apple');
+
+  const scored = pool.map(p => ({ phone: p, score: scorePhone(p) })).sort((a, b) => b.score - a.score);
+  const maxPerBrand = 1; // zawsze różnicujemy marki w ramach wybranej platformy
   const picked = [];
-  const seenBrand = new Set();
+  const brandCount = new Map();
   for(const item of scored){
     if(picked.length >= 3) break;
-    if(!brandChosen && seenBrand.has(item.phone.brand)) continue;
+    const cnt = brandCount.get(item.phone.brand) || 0;
+    if(cnt >= maxPerBrand) continue;
     picked.push(item.phone);
-    seenBrand.add(item.phone.brand);
+    brandCount.set(item.phone.brand, cnt + 1);
   }
   if(picked.length < 3){
     for(const item of scored){
